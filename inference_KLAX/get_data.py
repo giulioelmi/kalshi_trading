@@ -139,7 +139,8 @@ def merge_data(yesterday, today, forecast):
 
 def get_markets_data(ticker):
     markets_url = f"https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker={ticker}&status=open"
-    markets_response = requests.get(markets_url)
+    markets_response = requests.get(markets_url, timeout=30)
+    markets_response.raise_for_status()
     markets_data = markets_response.json()
     rows = []
     for market in markets_data['markets']:
@@ -168,5 +169,3 @@ def save_results(path, wether_data, adjusted_forecast):
     data["correction"] = correction
     data["adjusted_forecast"] = adjusted_forecast
     data.to_csv(path, mode = "a", header = False, index = False)
-
-print(get_markets_data("KXHIGHLAX"))
