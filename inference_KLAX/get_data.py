@@ -103,7 +103,8 @@ def get_forecast(office, grid):
     URL = f"https://api.weather.gov/gridpoints/{office}/{grid}/forecast/hourly"
     tomorrow = (dt.date.today() + dt.timedelta(days=1)).isoformat() 
     today = dt.date.today().isoformat()
-    r = requests.get(URL, headers=HEADERS)
+    r = requests.get(URL, headers=HEADERS, timeout=30)
+    r.raise_for_status()
     periods = r.json()["properties"]["periods"]
     tmax = -999
     
