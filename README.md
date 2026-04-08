@@ -1,4 +1,4 @@
-# Kalshi Trading Bot (LA High Temp Edition 🌡️🤖)
+# Kalshi Trading Bot 
 
 An automated ML trading bot for Kalshi's **Los Angeles daily high-temperature** markets.
 
